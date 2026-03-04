@@ -1,0 +1,192 @@
+<?xml version="1.0" ?>
+<robot name="anti-mass-pudding" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find anti-mass-pudding_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find anti-mass-pudding_description)/urdf/anti-mass-pudding.trans" />
+<xacro:include filename="$(find anti-mass-pudding_description)/urdf/anti-mass-pudding.gazebo" />
+<link name="base_link">
+  <inertial>
+    <origin xyz="0.0751316695246732 4.094058443120988e-05 0.035045141741503416" rpy="0 0 0"/>
+    <mass value="10.583295770140177"/>
+    <inertia ixx="0.020462" iyy="0.034282" izz="0.048851" ixy="-1.4e-05" iyz="1e-06" ixz="0.001167"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://anti-mass-pudding_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://anti-mass-pudding_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="lidar_1">
+  <inertial>
+    <origin xyz="4.055094883631538e-07 -9.854054860100332e-17 0.00500000000000006" rpy="0 0 0"/>
+    <mass value="0.14205025342471608"/>
+    <inertia ixx="2.2e-05" iyy="2.2e-05" izz="4.1e-05" ixy="0.0" iyz="-0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.028257 -0.0 -0.088" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://anti-mass-pudding_description/meshes/lidar_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.028257 -0.0 -0.088" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://anti-mass-pudding_description/meshes/lidar_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="camera_1">
+  <inertial>
+    <origin xyz="-0.014999792139236662 -3.820489676208626e-07 0.0049999999999999975" rpy="0 0 0"/>
+    <mass value="0.04024158927199667"/>
+    <inertia ixx="1e-05" iyy="1e-06" izz="1e-05" ixy="-0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.168257 -0.000189 -0.058" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://anti-mass-pudding_description/meshes/camera_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.168257 -0.000189 -0.058" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://anti-mass-pudding_description/meshes/camera_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="right_wheel_1">
+  <inertial>
+    <origin xyz="4.0550948833539824e-07 -0.021000000000000026 6.938893903907228e-18" rpy="0 0 0"/>
+    <mass value="0.7978262950552566"/>
+    <inertia ixx="0.000268" iyy="0.000308" izz="0.000268" ixy="-0.0" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.078257 0.055 -0.028" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://anti-mass-pudding_description/meshes/right_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.078257 0.055 -0.028" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://anti-mass-pudding_description/meshes/right_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="left_wheel_1">
+  <inertial>
+    <origin xyz="4.0550948769702e-07 0.02100000000000001 -1.8041124150158794e-16" rpy="0 0 0"/>
+    <mass value="0.7978262950552569"/>
+    <inertia ixx="0.000268" iyy="0.000308" izz="0.000268" ixy="0.0" iyz="-0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.078257 -0.055 -0.028" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://anti-mass-pudding_description/meshes/left_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.078257 -0.055 -0.028" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://anti-mass-pudding_description/meshes/left_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="front_caster_1">
+  <inertial>
+    <origin xyz="-0.019999751372922592 1.3401021923601622e-07 -0.00293069723441101" rpy="0 0 0"/>
+    <mass value="0.012167220570295956"/>
+    <inertia ixx="0.0" iyy="0.0" izz="0.0" ixy="0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.178257 -0.000177 -0.008" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://anti-mass-pudding_description/meshes/front_caster_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.178257 -0.000177 -0.008" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://anti-mass-pudding_description/meshes/front_caster_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="back_caster_1">
+  <inertial>
+    <origin xyz="0.020000405509488332 3.380824627979261e-17 -0.00293069723441099" rpy="0 0 0"/>
+    <mass value="0.012167220570295942"/>
+    <inertia ixx="0.0" iyy="0.0" izz="0.0" ixy="0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.021743 -0.0 -0.008" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://anti-mass-pudding_description/meshes/back_caster_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.021743 -0.0 -0.008" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://anti-mass-pudding_description/meshes/back_caster_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="lidar_joint 1" type="fixed">
+  <origin xyz="0.028257 0.0 0.088" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="lidar_1"/>
+</joint>
+
+<joint name="camera_joint 2" type="fixed">
+  <origin xyz="0.168257 0.000189 0.058" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="camera_1"/>
+</joint>
+
+<joint name="right_wheel_joint 3" type="continuous">
+  <origin xyz="0.078257 -0.055 0.028" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="right_wheel_1"/>
+  <axis xyz="0.0 -1.0 0.0"/>
+</joint>
+
+<joint name="left_wheel_joint 4" type="continuous">
+  <origin xyz="0.078257 0.055 0.028" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="left_wheel_1"/>
+  <axis xyz="0.0 1.0 0.0"/>
+</joint>
+
+<joint name="front_caster_joint" type="fixed">
+  <origin xyz="0.178257 0.000177 0.008" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="front_caster_1"/>
+</joint>
+
+<joint name="back_caster_joint 7" type="fixed">
+  <origin xyz="-0.021743 0.0 0.008" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="back_caster_1"/>
+</joint>
+
+</robot>
